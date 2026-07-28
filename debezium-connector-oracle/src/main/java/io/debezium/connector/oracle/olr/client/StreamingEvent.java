@@ -29,14 +29,33 @@ import io.debezium.connector.oracle.Scn;
  */
 public class StreamingEvent {
 
+    @JsonProperty("scn")
     @JsonDeserialize(using = ScnDeserializer.class)
     private Scn scn;
+    @JsonProperty("b_scn")
+    @JsonDeserialize(using = ScnDeserializer.class)
+    private Scn startScn;
+    @JsonProperty("e_scn")
+    @JsonDeserialize(using = ScnDeserializer.class)
+    private Scn commitScn;
     @JsonProperty("tm")
     @JsonDeserialize(using = TimestampAsInstantDeserializer.class)
     private Instant timestamp;
+    @JsonProperty("b_tm")
+    @JsonDeserialize(using = TimestampAsInstantDeserializer.class)
+    private Instant startTime;
+    @JsonProperty("e_tm")
+    @JsonDeserialize(using = TimestampAsInstantDeserializer.class)
+    private Instant commitTime;
     private String xid;
     @JsonProperty("db")
     private String databaseName;
+    @JsonProperty("rsid")
+    private String rsId;
+    @JsonProperty("rth")
+    private Integer redoThread;
+    @JsonProperty("usr")
+    private String userName;
     @JsonProperty("c_scn")
     @JsonDeserialize(using = ScnDeserializer.class)
     private Scn checkpointScn;
@@ -48,8 +67,24 @@ public class StreamingEvent {
         return scn;
     }
 
+    public Scn getStartScn() {
+        return startScn;
+    }
+
+    public Scn getCommitScn() {
+        return commitScn;
+    }
+
     public Instant getTimestamp() {
         return timestamp;
+    }
+
+    public Instant getStartTime() {
+        return startTime;
+    }
+
+    public Instant getCommitTime() {
+        return commitTime;
     }
 
     public String getXid() {
@@ -58,6 +93,17 @@ public class StreamingEvent {
 
     public String getDatabaseName() {
         return databaseName;
+    }
+
+    public Integer getRedoThread() {
+        return redoThread;
+    }
+
+    public String getRsId() {
+        return rsId;
+    }
+    public String getUserName() {
+        return userName;
     }
 
     public Scn getCheckpointScn() {
@@ -77,8 +123,15 @@ public class StreamingEvent {
         return "StreamingEvent{" +
                 "scn='" + scn + '\'' +
                 ", timestamp='" + timestamp + '\'' +
+                ", startTime='" + startTime + '\'' +
+                ", startScn='" + startScn + '\'' +
+                ", commitTime='" + commitTime + '\'' +
+                ", commitScn='" + commitScn + '\'' +
+                ", rs_id='" + rsId + '\'' +
                 ", xid='" + xid + '\'' +
                 ", databaseName='" + databaseName + '\'' +
+                ", userName:'" + userName + '\'' +
+                ", redoThread:'" + redoThread + '\'' +
                 ", checkpointScn='" + checkpointScn + '\'' +
                 ", checkpointIndex=" + checkpointIndex +
                 ", payload=" + payload +

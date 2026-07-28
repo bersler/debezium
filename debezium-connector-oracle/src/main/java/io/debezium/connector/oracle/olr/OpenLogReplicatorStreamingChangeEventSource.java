@@ -284,11 +284,18 @@ public class OpenLogReplicatorStreamingChangeEventSource implements StreamingCha
 
         // Update offsets
         offsetContext.setScn(event.getCheckpointScn());
+        offsetContext.setStartScn(event.getStartScn());
+        offsetContext.setEventCommitScn(event.getCommitScn());
         offsetContext.setScnIndex(event.getCheckpointIndex());
         offsetContext.setEventScn(event.getCheckpointScn());
         offsetContext.setTransactionId(event.getXid());
         offsetContext.tableEvent(tableId, event.getTimestamp());
+        offsetContext.setStartTime(event.getStartTime());
+        offsetContext.setCommitTime(event.getCommitTime());
         offsetContext.setRowId(mutationEvent.getRid());
+        offsetContext.setUserName(event.getUserName());
+        offsetContext.setRedoThread(event.getRedoThread());
+        offsetContext.setRsId(event.getRsId());
 
         streamingMetrics.setLastCapturedDmlCount(1);
 
@@ -334,7 +341,7 @@ public class OpenLogReplicatorStreamingChangeEventSource implements StreamingCha
 
         offsetContext.setScn(event.getCheckpointScn());
         offsetContext.setScnIndex(event.getCheckpointIndex());
-        offsetContext.setEventScn(event.getCheckpointScn());
+        offsetContext.setEventScn(event.getScn());
         offsetContext.setTransactionId(event.getXid());
         offsetContext.tableEvent(tableId, event.getTimestamp());
 
@@ -474,6 +481,8 @@ public class OpenLogReplicatorStreamingChangeEventSource implements StreamingCha
 
         offsetContext.setScn(event.getScn());
         offsetContext.setEventScn(event.getScn());
+        offsetContext.setStartScn(event.getStartScn());
+        offsetContext.setEventCommitScn(event.getCommitScn());
         offsetContext.setTransactionId(event.getXid());
         offsetContext.tableEvent(tableId, event.getTimestamp());
 
